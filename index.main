@@ -1,242 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIBGYOR School | Hubble Orion™ Smart Web & ERP Tracker</title>
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --secondary: #3b82f6;
-            --accent: #f59e0b;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --success: #10b981;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; }
-        
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        }
-        .header-title h1 { font-size: 1.5rem; font-weight: 700; }
-        .header-title p { font-size: 0.9rem; opacity: 0.9; }
-        .live-badge {
-            background: rgba(255,255,255,0.15);
-            padding: 0.5rem 1rem;
-            border-radius: 999px;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        .pulse {
-            width: 10px; height: 10px;
-            background: var(--success);
-            border-radius: 50%;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        /* Container */
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
-
-        /* Metrics Grid */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .card {
-            background: var(--card);
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-            border: 1px solid #e2e8f0;
-        }
-        .metric-label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-        .metric-value { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0; }
-        .metric-sub { font-size: 0.85rem; color: var(--success); font-weight: 500; }
-
-        /* Main Sections */
-        .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
-        @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
-
-        h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
-
-        /* Module Grid */
-        .modules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-        }
-        .module-item {
-            background: #f1f5f9;
-            padding: 1rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--secondary);
-        }
-        .module-item h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 0.25rem; }
-        .module-item p { font-size: 0.8rem; color: var(--muted); }
-
-        /* Live Log Table */
-        .log-list { list-style: none; max-height: 320px; overflow-y: auto; }
-        .log-item {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.85rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .log-role {
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-        .role-parent { background: #dbeafe; color: #1e40af; }
-        .role-teacher { background: #fef3c7; color: #92400e; }
-        .role-admin { background: #dcfce7; color: #166534; }
-        .role-student { background: #f3e8ff; color: #6b21a8; }
-
-        /* School & Portal Info */
-        .info-list { list-style: none; }
-        .info-list li { margin-bottom: 0.75rem; font-size: 0.9rem; }
-        .info-list strong { color: var(--primary); }
-
-        .btn {
-            display: inline-block;
-            background: var(--secondary);
-            color: white;
-            text-decoration: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-top: 1rem;
-            transition: background 0.2s;
-        }
-        .btn:hover { background: var(--primary); }
-        
-        footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b60">
+  <meta name="description" content="A demo analytics dashboard concept for the VIBGYOR Hubble Orion portal.">
+  <title>Portal Insights | VIBGYOR × Hubble Orion</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102b60;
+      --blue: #2864dc;
+      --blue-soft: #edf3ff;
+      --ink: #17233c;
+      --muted: #71809a;
+      --line: #e8edf5;
+      --surface: #fff;
+      --page: #f5f7fb;
+      --green: #15966a;
+      --amber: #c78312;
+      --shadow: 0 8px 26px rgba(27, 49, 88, .055);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, select { font: inherit; }
+    .shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { background: var(--navy); color: #fff; padding: 26px 18px; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 30px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #fff; color: var(--navy); font-weight: 850; letter-spacing: -.06em; }
+    .brand strong { display: block; font-size: 15px; letter-spacing: .01em; }
+    .brand small { display: block; color: #afc4ee; font-size: 11px; margin-top: 2px; }
+    .nav-label { color: #9eb4df; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; padding: 10px 11px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; color: #d3def3; text-decoration: none; padding: 11px 12px; border-radius: 9px; font-size: 13px; margin: 2px 0; }
+    .nav-item.active { color: #fff; background: rgba(255,255,255,.13); }
+    .nav-icon { width: 18px; text-align: center; opacity: .9; }
+    .sidebar-note { margin-top: auto; padding: 14px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); border-radius: 12px; color: #d3def3; font-size: 11px; }
+    .sidebar-note strong { color: #fff; display: block; font-size: 12px; margin-bottom: 5px; }
+    main { min-width: 0; }
+    .topbar { height: 72px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 34px; }
+    .crumb { color: var(--muted); font-size: 13px; }
+    .crumb strong { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 13px; }
+    .demo-pill { background: #fff5df; border: 1px solid #f5e1b5; color: #8c5a06; border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 700; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--navy); background: #e5edfc; font-weight: 700; font-size: 12px; }
+    .content { max-width: 1450px; margin: 0 auto; padding: 30px 34px 40px; }
+    .page-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 23px; }
+    .eyebrow { color: var(--blue); text-transform: uppercase; font-weight: 750; font-size: 10px; letter-spacing: .13em; }
+    h1 { font-size: clamp(24px, 3vw, 31px); letter-spacing: -.04em; line-height: 1.15; margin: 5px 0 6px; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 13px; }
+    .heading-controls { display: flex; gap: 9px; align-items: center; }
+    select, .refresh { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 9px 12px; font-size: 12px; }
+    .refresh { cursor: pointer; font-weight: 650; }
+    .refresh:hover { border-color: #b7c8ec; background: #f9fbff; }
+    .status-strip { display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid #f0dfba; background: #fffaf0; color: #77551a; border-radius: 10px; margin-bottom: 18px; font-size: 12px; }
+    .status-dot { flex: 0 0 8px; width: 8px; height: 8px; background: var(--amber); border-radius: 50%; }
+    .status-strip strong { color: #69480d; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 15px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .metric { padding: 17px 18px; min-height: 136px; }
+    .metric-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .metric-icon { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); font-size: 14px; }
+    .metric-value { font-size: 29px; font-weight: 760; letter-spacing: -.045em; margin: 11px 0 1px; }
+    .metric-foot { color: var(--muted); font-size: 10px; }
+    .metric-foot .up { color: var(--green); font-weight: 700; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, .9fr); gap: 15px; margin-bottom: 15px; }
+    .panel { padding: 19px; min-width: 0; }
+    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .panel h2 { font-size: 14px; letter-spacing: -.01em; margin: 0; }
+    .panel-desc { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .chart-legend { display: flex; gap: 14px; color: var(--muted); font-size: 10px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .legend-dot.alt { background: #a9bced; }
+    .chart-wrap { height: 226px; position: relative; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .usage-list { display: grid; gap: 17px; padding-top: 5px; }
+    .usage-row { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center; }
+    .usage-name { font-size: 11px; font-weight: 650; }
+    .usage-count { font-size: 11px; color: var(--muted); }
+    .bar { grid-column: 1 / -1; height: 6px; background: #eef1f7; border-radius: 99px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+    .usage-row:nth-child(2) .bar span { background: #6f91e6; }
+    .usage-row:nth-child(3) .bar span { background: #9aafe5; }
+    .usage-row:nth-child(4) .bar span { background: #b9c8e8; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { color: var(--muted); font-size: 10px; font-weight: 650; padding: 0 10px 10px; border-bottom: 1px solid var(--line); }
+    td { padding: 12px 10px; border-bottom: 1px solid #f0f2f7; font-size: 11px; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .page-name { font-weight: 650; color: var(--ink); }
+    .page-path { display: block; color: #98a3b6; font-size: 10px; margin-top: 1px; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; background: #eaf7f1; color: #16704f; font-size: 10px; font-weight: 700; }
+    .tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .bottom-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(240px,1fr); gap: 15px; }
+    .device-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .device { border: 1px solid var(--line); background: #fbfcfe; border-radius: 9px; padding: 12px; }
+    .device-label { color: var(--muted); font-size: 10px; }
+    .device-value { margin-top: 4px; font-weight: 700; font-size: 16px; }
+    .device-bar { margin-top: 9px; height: 4px; background: #e9edf5; border-radius: 5px; overflow: hidden; }
+    .device-bar span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+    .insight { padding: 12px; border: 1px solid #e6ecfa; background: #f7f9ff; border-radius: 9px; margin-top: 11px; color: #53617b; font-size: 11px; }
+    .insight strong { color: var(--navy); }
+    footer { padding: 20px 5px 0; color: #8b96a9; text-align: center; font-size: 10px; }
+    @media (max-width: 1050px) { .metrics { grid-template-columns: repeat(2, 1fr); } .dashboard-grid { grid-template-columns: 1.4fr 1fr; } }
+    @media (max-width: 760px) { .shell { grid-template-columns: 1fr; } .sidebar { display: none; } .topbar { padding: 0 18px; height: 60px; } .content { padding: 24px 18px 30px; } .page-heading { align-items: flex-start; flex-direction: column; } .dashboard-grid, .bottom-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .metrics { gap: 9px; } .metric { padding: 13px; min-height: 125px; } .metric-value { font-size: 24px; } .heading-controls { width: 100%; } .heading-controls select { flex: 1; } .chart-legend { gap: 8px; } .panel { padding: 15px; } .device-list { gap: 6px; } .device { padding: 9px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
 </head>
 <body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">HO</div><div><strong>Portal Insights</strong><small>VIBGYOR · Hubble Orion</small></div></div>
+      <div class="nav-label">Workspace</div>
+      <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+      <a class="nav-item" href="#traffic"><span class="nav-icon">⌁</span>Traffic & visits</a>
+      <a class="nav-item" href="#pages"><span class="nav-icon">▤</span>Page usage</a>
+      <a class="nav-item" href="#audience"><span class="nav-icon">◎</span>Audience summary</a>
+      <div class="sidebar-note"><strong>Demo dashboard</strong>This page uses example figures. It is not connected to Hubble Orion analytics or live user data.</div>
+    </aside>
 
-<header>
-    <div class="header-title">
-        <h1>VIBGYOR School — Hubble Orion™ Portal Tracker</h1>
-        <p>Live Web Analytics, ERP Module Status & Institutional Overview</p>
-    </div>
-    <div class="live-badge">
-        <span class="pulse"></span>
-        <span>Target: hubblehox.com/hubble-orion/ (ONLINE)</span>
-    </div>
-</header>
+    <main id="overview">
+      <div class="topbar">
+        <div class="crumb">Analytics <span aria-hidden="true">/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><span class="demo-pill">DEMO DATA</span><div class="avatar" aria-label="Demo account">DA</div></div>
+      </div>
+      <div class="content">
+        <section class="page-heading">
+          <div><div class="eyebrow">VIBGYOR school portal</div><h1>Website insights</h1><p class="subtitle">Understand visits, audience activity and which portal areas are most useful.</p></div>
+          <div class="heading-controls"><label for="period" class="subtitle">Time period</label><select id="period" aria-label="Select time period"><option value="today">Today</option><option value="7d" selected>Last 7 days</option><option value="30d">Last 30 days</option></select><button class="refresh" id="refresh" type="button">↻ &nbsp;Refresh demo</button></div>
+        </section>
 
-<div class="container">
-    <!-- Top Live Metrics -->
-    <div class="metrics-grid">
-        <div class="card">
-            <div class="metric-label">Current Active Users (Right Now)</div>
-            <div class="metric-value" id="activeUsers">142</div>
-            <div class="metric-sub" id="userBreakdown">Parents: 84 | Staff: 38 | Students: 20</div>
-        </div>
-        <div class="card">
-            <div class="metric-label">Total Portal Visits (Today)</div>
-            <div class="metric-value" id="totalVisits">4,892</div>
-            <div class="metric-sub">+12.4% vs yesterday</div>
-        </div>
-        <div class="card">
-            <div class="metric-label">Avg. Session Duration</div>
-            <div class="metric-value">06m 42s</div>
-            <div class="metric-sub">Peak traffic: 08:00 AM - 10:00 AM</div>
-        </div>
-        <div class="card">
-            <div class="metric-label">System Latency & Uptime</div>
-            <div class="metric-value">99.98%</div>
-            <div class="metric-sub" id="pingTime">Response time: 48 ms</div>
-        </div>
-    </div>
+        <div class="status-strip" role="note"><span class="status-dot" aria-hidden="true"></span><span><strong>Demo only:</strong> the numbers below are illustrative sample data, not live counts. Real analytics require authorized tracking on the portal and a connected analytics service.</span></div>
 
-    <!-- Main Dashboard Content -->
-    <div class="two-col">
-        <!-- Hubble Orion Modules -->
-        <div class="card">
-            <h2>Hubble Orion™ Smart School ERP Modules</h2>
-            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">
-                Active digital modules streamlining VIBGYOR school administration, communication, and student workflows:
-            </p>
-            <div class="modules-grid">
-                <div class="module-item">
-                    <h4>Academic & Student Mgmt</h4>
-                    <p>Profiles, daily attendance, grades, report cards & subject selection.</p>
-                </div>
-                <div class="module-item">
-                    <h4>Enquiry & Admissions</h4>
-                    <p>Streamlined onboarding, admission workflows & fee tracking.</p>
-                </div>
-                <div class="module-item">
-                    <h4>Transport Management</h4>
-                    <p>Bus route tracking, fleet allocation & student transit safety.</p>
-                </div>
-                <div class="module-item">
-                    <h4>Communication & Community</h4>
-                    <p>Real-time alerts & engagement channels for parents, staff & students.</p>
-                </div>
-                <div class="module-item">
-                    <h4>Hostel & Canteen Mgmt</h4>
-                    <p>Meal planning, dining services & residential facility tracking.</p>
-                </div>
-                <div class="module-item">
-                    <h4>Role-Based Access & Security</h4>
-                    <p>Encrypted data privacy for admins, teachers, students & parents.</p>
-                </div>
-            </div>
-        </div>
+        <section class="metrics" aria-label="Website metrics">
+          <article class="card metric"><div class="metric-top"><span>Active users now</span><span class="metric-icon" aria-hidden="true">◎</span></div><div class="metric-value" data-metric="active">—</div><div class="metric-foot">Sample estimate · not live</div></article>
+          <article class="card metric"><div class="metric-top"><span>Visits</span><span class="metric-icon" aria-hidden="true">↗</span></div><div class="metric-value" data-metric="visits">—</div><div class="metric-foot"><span class="up">+8.2%</span> <span data-label="compare">vs previous period</span></div></article>
+          <article class="card metric"><div class="metric-top"><span>Unique visitors</span><span class="metric-icon" aria-hidden="true">♙</span></div><div class="metric-value" data-metric="visitors">—</div><div class="metric-foot">Illustrative, privacy-friendly totals</div></article>
+          <article class="card metric"><div class="metric-top"><span>Avg. visit duration</span><span class="metric-icon" aria-hidden="true">◷</span></div><div class="metric-value" data-metric="duration">—</div><div class="metric-foot">Time spent per visit · sample</div></article>
+        </section>
 
-        <!-- Live Activity Stream -->
-        <div class="card">
-            <h2>Live Portal Activity Feed</h2>
-            <ul class="log-list" id="activityFeed">
-                <!-- Populated by JS -->
-            </ul>
-        </div>
-    </div>
+        <section class="dashboard-grid" id="traffic">
+          <article class="card panel">
+            <div class="panel-heading"><div><h2>Visits over time</h2><p class="panel-desc" data-chart-label>Daily sample visits · last 7 days</p></div><div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Visits</span><span class="legend-item"><i class="legend-dot alt"></i>Visitors</span></div></div>
+            <div class="chart-wrap"><canvas id="trafficChart" role="img" aria-label="Illustrative chart of visits and visitors over time">Sample traffic chart</canvas></div>
+          </article>
+          <article class="card panel" id="audience">
+            <div class="panel-heading"><div><h2>Audience overview</h2><p class="panel-desc">Example audience categories · not verified</p></div></div>
+            <div class="usage-list" id="audienceList"></div>
+            <div class="insight"><strong>Privacy note</strong><br>Category totals are demo values. Avoid collecting student identities or sensitive education records for general website analytics.</div>
+          </article>
+        </section>
 
-    <!-- School & Web Information -->
-    <div class="two-col">
-        <div class="card">
-            <h2>About VIBGYOR Group of Schools & Digital Ecosystem</h2>
-            <ul class="info-list">
-                <li><strong>Educational Network:</strong> Leading K-12 school chain across India offering CBSE, ICSE, IGCSE, and A-Level curricula.</li>
-                <li><strong>Digital Transformation Partner:</strong> Powered by <strong>HubbleHox</strong> (Hubble Orion™ ERP) to unify academic, administrative, and parent-teacher operations.</li>
-                <li><strong>Holistic Development:</strong> Integrates academics with sports, performing arts, and skill-based learning tracked through centralized student profiles.</li>
-                <li><strong>Connected Ecosystem:</strong> Works alongside Hubble VLeap™ (LMS), Hubble Novamark™ (Digital Assessment), and StudentKare®.</li>
-            </ul>
-        </div>
+        <section class="card panel" id="pages" style="margin-bottom:15px">
+          <div class="panel-heading"><div><h2>Most-used portal areas</h2><p class="panel-desc">Example page views for the selected period</p></div><span class="demo-pill">SAMPLE</span></div>
+          <div class="table-wrap"><table><thead><tr><th>PORTAL AREA</th><th>PAGE VIEWS</th><th>SHARE</th><th>AVG. TIME</th><th>STATUS</th></tr></thead><tbody id="pageRows"></tbody></table></div>
+        </section>
 
-        <div class="card">
-            <h2>Tracked Web Details</h2>
-            <ul class="info-list">
-                <li><strong>Platform:</strong> Hubble Orion™ Smart School ERP</li>
-                <li><strong>Developer:</strong> HubbleHox Technologies Pvt. Ltd. (Mumbai, India)</li>
+        <section class="bottom-grid">
+          <article class="card panel"><div class="panel-heading"><div><h2>Device mix</h2><p class="panel-desc">How visitors access the portal · sample</p></div></div><div class="device-list" id="deviceList"></div></article>
+          <article class="card panel"><div class="panel-heading"><div><h2>What this dashboard can show</h2><p class="panel-desc">Useful, privacy-conscious website measures</p></div></div><div class="insight" style="margin-top:0"><strong>Engagement:</strong> visits, unique visitors, session duration and return visits.</div><div class="insight"><strong>Content:</strong> popular pages, navigation paths and search terms (aggregated).</div><div class="insight"><strong>Experience:</strong> device categories, page performance and availability from an authorized monitoring service.</div></article>
+        </section>
+        <footer>Illustrative interface only · No connection to Hubble Orion or VIBGYOR systems · No visitor data is collected by this page.</footer>
+      </div>
+    </main>
+  </div>
+  <script>
+    // These fixtures are intentionally fictional. Replace with an authorized, privacy-reviewed analytics API to show real totals.
+    const demoData = {
+      today: {
+        active: 18, visits: 684, visitors: 512, duration: '05m 18s', labels: ['8a','10a','12p','2p','4p','6p','8p'], visitsLine: [24,42,38,55,47,63,34], visitorsLine: [18,31,28,40,34,48,25],
+        audience: [['Parents / guardians', 52, 48], ['Staff', 26, 24], ['Students', 18, 17], ['Other visitors', 12, 11]],
+        pages: [['Dashboard', '/home', 382, '56%', '2m 48s'], ['Attendance', '/attendance', 214, '31%', '3m 12s'], ['Announcements', '/updates', 176, '26%', '1m 36s'], ['Timetable', '/timetable', 129, '19%', '2m 05s']],
+        devices: [['Mobile', '58%', 58], ['Desktop', '34%', 34], ['Tablet', '8%', 8]], chartLabel: 'Hourly sample visits · today'
+      },
+      '7d': {
+        active: 42, visits: 4286, visitors: 2914, duration: '06m 04s', labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], visitsLine: [43,58,51,72,64,39,48], visitorsLine: [30,41,38,53,46,27,34],
+        audience: [['Parents / guardians', 1624, 56], ['Staff', 697, 24], ['Students', 465, 16], ['Other visitors', 128, 4]],
+        pages: [['Dashboard', '/home', 2410, '56%', '3m 02s'], ['Attendance', '/attendance', 1328, '31%', '4m 16s'], ['Announcements', '/updates', 1114, '26%', '2m 21s'], ['Timetable', '/timetable', 814, '19%', '3m 08s']],
+        devices: [['Mobile', '61%', 61], ['Desktop', '31%', 31], ['Tablet', '8%', 8]], chartLabel: 'Daily sample visits · last 7 days'
+      },
+      '30d': {
+        active: 57, visits: 18492, visitors: 10867, duration: '06m 31s', labels: ['1–5','6–10','11–15','16–20','21–25','26–30'], visitsLine: [49,62,54,76,68,82], visitorsLine: [34,43,39,52,47,59],
+        audience: [['Parents / guardians', 6085, 56], ['Staff', 2608, 24], ['Students', 1739, 16], ['Other visitors', 435, 4]],
+        pages: [['Dashboard', '/home', 10355, '56%', '3m 19s'], ['Attendance', '/attendance', 5733, '31%', '4m 42s'], ['Announcements', '/updates', 4808, '26%', '2m 47s'], ['Timetable', '/timetable', 3514, '19%', '3m 26s']],
+        devices: [['Mobile', '59%', 59], ['Desktop', '33%', 33], ['Tablet', '8%', 8]], chartLabel: 'Five-day sample totals · last 30 days'
+      }
+    };
+    const fmt = number => new Intl.NumberFormat().format(number);
+    function render(data) {
+      document.querySelector('[data-metric="active"]').textContent = fmt(data.active);
+      document.querySelector('[data-metric="visits"]').textContent = fmt(data.visits);
+      document.querySelector('[data-metric="visitors"]').textContent = fmt(data.visitors);
+      document.querySelector('[data-metric="duration"]').textContent = data.duration;
+      document.querySelector('[data-chart-label]').textContent = data.chartLabel;
+      document.getElementById('audienceList').innerHTML = data.audience.map(([name, count, share]) => `<div class="usage-row"><span class="usage-name">${name}</span><span class="usage-count">${fmt(count)} · ${share}%</span><div class="bar"><span style="width:${share}%"></span></div></div>`).join('');
+      document.getElementById('pageRows').innerHTML = data.pages.map(([name, path, views, share, duration]) => `<tr><td><span class="page-name">${name}</span><span class="page-path">${path}</span></td><td>${fmt(views)}</td><td>${share}</td><td>${duration}</td><td><span class="tag">Available</span></td></tr>`).join('');
+      document.getElementById('deviceList').innerHTML = data.devices.map(([name, value, width]) => `<div class="device"><div class="device-label">${name}</div><div class="device-value">${value}</div><div class="device-bar"><span style="width:${width}%"></span></div></div>`).join('');
+      drawChart(data);
+    }
+    function drawChart(data) {
+      const canvas = document.getElementById('trafficChart');
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(rect.width * ratio)); canvas.height = Math.max(1, Math.round(rect.height * ratio));
+      const ctx = canvas.getContext('2d'); ctx.scale(ratio, ratio);
+      const w = rect.width, h = rect.height, pad = { l: 34, r: 10, t: 12, b: 27 };
+      const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+      const max = Math.ceil(Math.max(...data.visitsLine) / 20) * 20;
+      ctx.font = '10px system-ui'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) { const y = pad.t + ch * i / 4; ctx.strokeStyle = '#edf0f5'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.fillStyle = '#98a3b6'; ctx.fillText(String(Math.round(max * (1 - i / 4))), pad.l - 8, y); }
+      const lines = [{ values: data.visitsLine, color: '#2864dc', fill: true }, { values: data.visitorsLine, color: '#a9bced', fill: false }];
+      for (const line of lines) {
+        const pts = line.values.map((v, i) => ({ x: pad.l + cw * i / (line.values.length - 1), y: pad.t + ch * (1 - v / max) }));
+        if (line.fill) { const g = ctx.createLinearGradient(0, pad.t, 0, h - pad.b); g.addColorStop(0, 'rgba(40,100,220,.16)'); g.addColorStop(1, 'rgba(40,100,220,0)'); ctx.beginPath(); ctx.moveTo(pts[0].x, h - pad.b); pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.lineTo(pts.at(-1).x, h - pad.b); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); }
+        ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.strokeStyle = line.color; ctx.lineWidth = line.fill ? 2.5 : 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+        pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = line.color; ctx.lineWidth = 2; ctx.stroke(); });
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = '#98a3b6';
+      data.labels.forEach((label, i) => ctx.fillText(label, pad.l + cw * i / (data.labels.length - 1), h - pad.b + 9));
+    }
+    const period = document.getElementById('period');
+    period.addEventListener('change', () => render(demoData[period.value]));
+    document.getElementById('refresh').addEventListener('click', event => { render(demoData[period.value]); event.currentTarget.textContent = '✓  Demo refreshed'; setTimeout(() => { event.currentTarget.textContent = '↻  Refresh demo'; }, 1200); });
+    let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => render(demoData[period.value]), 100); });
+    render(demoData[period.value]);
+  </script>
+</body>
+</html>
