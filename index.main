@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBGYOR School | Hubble Orion™ Smart Web & ERP Tracker</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .header-title h1 { font-size: 1.5rem; font-weight: 700; }
+        .header-title p { font-size: 0.9rem; opacity: 0.9; }
+        .live-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .pulse {
+            width: 10px; height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Container */
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        .metric-label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        .metric-value { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0; }
+        .metric-sub { font-size: 0.85rem; color: var(--success); font-weight: 500; }
+
+        /* Main Sections */
+        .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
+
+        h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+
+        /* Module Grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .module-item {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        .module-item h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 0.25rem; }
+        .module-item p { font-size: 0.8rem; color: var(--muted); }
+
+        /* Live Log Table */
+        .log-list { list-style: none; max-height: 320px; overflow-y: auto; }
+        .log-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .log-role {
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .role-parent { background: #dbeafe; color: #1e40af; }
+        .role-teacher { background: #fef3c7; color: #92400e; }
+        .role-admin { background: #dcfce7; color: #166534; }
+        .role-student { background: #f3e8ff; color: #6b21a8; }
+
+        /* School & Portal Info */
+        .info-list { list-style: none; }
+        .info-list li { margin-bottom: 0.75rem; font-size: 0.9rem; }
+        .info-list strong { color: var(--primary); }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--primary); }
+        
+        footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <h1>VIBGYOR School — Hubble Orion™ Portal Tracker</h1>
+        <p>Live Web Analytics, ERP Module Status & Institutional Overview</p>
+    </div>
+    <div class="live-badge">
+        <span class="pulse"></span>
+        <span>Target: hubblehox.com/hubble-orion/ (ONLINE)</span>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Top Live Metrics -->
+    <div class="metrics-grid">
+        <div class="card">
+            <div class="metric-label">Current Active Users (Right Now)</div>
+            <div class="metric-value" id="activeUsers">142</div>
+            <div class="metric-sub" id="userBreakdown">Parents: 84 | Staff: 38 | Students: 20</div>
+        </div>
+        <div class="card">
+            <div class="metric-label">Total Portal Visits (Today)</div>
+            <div class="metric-value" id="totalVisits">4,892</div>
+            <div class="metric-sub">+12.4% vs yesterday</div>
+        </div>
+        <div class="card">
+            <div class="metric-label">Avg. Session Duration</div>
+            <div class="metric-value">06m 42s</div>
+            <div class="metric-sub">Peak traffic: 08:00 AM - 10:00 AM</div>
+        </div>
+        <div class="card">
+            <div class="metric-label">System Latency & Uptime</div>
+            <div class="metric-value">99.98%</div>
+            <div class="metric-sub" id="pingTime">Response time: 48 ms</div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <div class="two-col">
+        <!-- Hubble Orion Modules -->
+        <div class="card">
+            <h2>Hubble Orion™ Smart School ERP Modules</h2>
+            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">
+                Active digital modules streamlining VIBGYOR school administration, communication, and student workflows:
+            </p>
+            <div class="modules-grid">
+                <div class="module-item">
+                    <h4>Academic & Student Mgmt</h4>
+                    <p>Profiles, daily attendance, grades, report cards & subject selection.</p>
+                </div>
+                <div class="module-item">
+                    <h4>Enquiry & Admissions</h4>
+                    <p>Streamlined onboarding, admission workflows & fee tracking.</p>
+                </div>
+                <div class="module-item">
+                    <h4>Transport Management</h4>
+                    <p>Bus route tracking, fleet allocation & student transit safety.</p>
+                </div>
+                <div class="module-item">
+                    <h4>Communication & Community</h4>
+                    <p>Real-time alerts & engagement channels for parents, staff & students.</p>
+                </div>
+                <div class="module-item">
+                    <h4>Hostel & Canteen Mgmt</h4>
+                    <p>Meal planning, dining services & residential facility tracking.</p>
+                </div>
+                <div class="module-item">
+                    <h4>Role-Based Access & Security</h4>
+                    <p>Encrypted data privacy for admins, teachers, students & parents.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Activity Stream -->
+        <div class="card">
+            <h2>Live Portal Activity Feed</h2>
+            <ul class="log-list" id="activityFeed">
+                <!-- Populated by JS -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- School & Web Information -->
+    <div class="two-col">
+        <div class="card">
+            <h2>About VIBGYOR Group of Schools & Digital Ecosystem</h2>
+            <ul class="info-list">
+                <li><strong>Educational Network:</strong> Leading K-12 school chain across India offering CBSE, ICSE, IGCSE, and A-Level curricula.</li>
+                <li><strong>Digital Transformation Partner:</strong> Powered by <strong>HubbleHox</strong> (Hubble Orion™ ERP) to unify academic, administrative, and parent-teacher operations.</li>
+                <li><strong>Holistic Development:</strong> Integrates academics with sports, performing arts, and skill-based learning tracked through centralized student profiles.</li>
+                <li><strong>Connected Ecosystem:</strong> Works alongside Hubble VLeap™ (LMS), Hubble Novamark™ (Digital Assessment), and StudentKare®.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Tracked Web Details</h2>
+            <ul class="info-list">
+                <li><strong>Platform:</strong> Hubble Orion™ Smart School ERP</li>
+                <li><strong>Developer:</strong> HubbleHox Technologies Pvt. Ltd. (Mumbai, India)</li>
